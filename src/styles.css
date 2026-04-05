@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@config "../tailwind.config.js"; /* Explicitly point to your config */
+
+/* Define your custom theme variables */
+@theme {
+  /* Primary colors */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary: #3b82f6;
+  
+  /* Background colors */
+  --color-background-light: #ffffff;
+  --color-background-dark: #0f172a;
+  
+  /* Surface colors */
+  --color-surface-light: #f8fafc;
+  --color-surface-dark: #1e293b;
+  
+  /* Text colors */
+  --color-text-light: #0f172a;
+  --color-text-dark: #f1f5f9;
+  --color-text-muted-light: #64748b;
+  --color-text-muted-dark: #94a3b8;
+}
+
+/* Apply theme variables based on dark mode */
+:root {
+  --bg-color: var(--color-background-light);
+  --surface-color: var(--color-surface-light);
+  --text-color: var(--color-text-light);
+  --text-muted: var(--color-text-muted-light);
+}
+
+.dark {
+  --bg-color: var(--color-background-dark);
+  --surface-color: var(--color-surface-dark);
+  --text-color: var(--color-text-dark);
+  --text-muted: var(--color-text-muted-dark);
+}
+
+/* Custom utility classes */
+@utility bg-background {
+  background-color: var(--bg-color);
+}
+
+@utility bg-surface {
+  background-color: var(--surface-color);
+}
+
+@utility text-text {
+  color: var(--text-color);
+}
+
+@utility text-text-muted {
+  color: var(--text-muted);
+}
+
+/* Base styles */
+@layer base {
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+}
+
